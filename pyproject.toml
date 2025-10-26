@@ -1,0 +1,61 @@
+[project]
+name = "cache-utils"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+packages = ["async_ttl_cache"]
+
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.406",
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+]
+
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [ "ALL" ]
+preview = true
+ignore = [
+    "CPY001", # Missing copyright notice
+    "DOC201", # Docstring missing returns
+    "S101",   # Allow asserts
+    "Q003",   # Handled by the formatter
+    "Q000",   # Handled by the formatter
+    "PGH003", # type: ignore must use specific type codes
+    "ISC001", # handled by the formatter
+    "COM812", # handled by the formatter
+    "D100",   # Missing docstring in a public module.
+    "D101",   # Missing docstring in public class.
+    "D104",   # Missing docstring in public package.
+    "D203",   # one-blank-line-before-class (incompatible with D211).
+    "D213",   # multi-line-summary-second-line (incompatible with D212).
+    "TC001",  # move import into a type checking block (conflicts with TC004)
+    "PGH004", # Use specific rule codes when using `ruff: noqa`
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "PLR2004",  # allow magic value comparisons
+    "EM101",    # exception string literal
+    "EM102",    # exception with f-string
+    "EM101",    # allow messages in exception class
+    "TRY003",   # allow messages in exception class
+]
+
+[tool.ruff.lint.pycodestyle]
+max-line-length = 120
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+skip-magic-trailing-comma = false
